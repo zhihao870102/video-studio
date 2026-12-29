@@ -43,10 +43,10 @@ const main = [
 	["粉圓、思源黑體等字型", "OFL-1.1", "https://fonts.google.com", "由 Google Fonts 載入。"],
 ];
 fs.writeFileSync(path.join(out, "index.html"), `<!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>授權與來源｜剪輯工作台</title>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>授權與來源｜影片剪輯</title>
 <style>body{margin:0;background:#2A2A2A;color:#EDEBE6;font:16px/1.7 "Noto Sans TC",system-ui,sans-serif}main{max-width:800px;margin:0 auto;padding:40px 16px 64px}h1{font-weight:400;font-size:28px}a{color:#CDBB8F;text-underline-offset:4px}dl{margin:24px 0}dt{border-top:1px solid #45423E;padding-top:16px}dd{margin:0 0 16px;color:#C9C5BD}</style></head>
-<body><main><p><a href="../">回到剪輯工作台</a></p><h1>授權與來源</h1>
-<p>剪輯工作台改作自開源專案 Cutia，以 MIT 授權公開。範例影片和配樂是自行產生的。</p>
+<body><main><p><a href="../">回到影片剪輯</a></p><h1>授權與來源</h1>
+<p>本站改作自開源專案 Cutia，以 MIT 授權公開。範例影片和配樂是自行產生的。</p>
 <dl>${main.map(([n, l, u, d]) => `<dt>${link(u, n)}（${esc(l)}）</dt><dd>${esc(d)}</dd>`).join("\n")}</dl>
 <p>${link("Cutia-MIT.txt", "Cutia 授權全文")}　${link("third-party.txt", `全部 ${list.length} 個套件的授權全文`)}</p>
 </main></body></html>\n`);
