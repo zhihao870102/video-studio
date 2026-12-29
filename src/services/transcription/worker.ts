@@ -1,4 +1,5 @@
 import { env, pipeline, WhisperTextStreamer, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers";
+import { alignToVoice } from "@/lib/captions/align";
 import type { Segment } from "@/types/transcription";
 
 export type WorkerIn =
@@ -107,7 +108,7 @@ self.onmessage = async (event: MessageEvent<WorkerIn>) => {
 			}
 			post({ type: "progress", done: (i + 1) / parts.length, text });
 		}
-		post({ type: "done", segments });
+		post({ type: "done", segments: alignToVoice(segments, m.audio, RATE) });
 	} catch (error) {
 		if (m.type === "load") { asr = null; loadedKey = ""; }
 		post({ type: "error", message: error instanceof Error ? error.message : String(error) });
