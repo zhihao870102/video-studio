@@ -56,7 +56,7 @@ export function HomePage() {
 
 	return (
 		<div className="min-h-full">
-			<header className="bg-head flex h-14 items-center border-b px-4 md:px-6"><h1 className="t-site m-0">影片剪輯</h1><span className="flex-1" /><Button variant="ghost" size="sm" onClick={() => setGuide(true)}>教學</Button></header>
+			<header className="bg-head flex h-[61px] items-center border-b px-4 md:px-6"><h1 className="t-site m-0">影片剪輯</h1><span className="flex-1" /><Button variant="ghost" size="sm" onClick={() => setGuide(true)}>教學</Button></header>
 			<main className="mx-auto max-w-[1080px] px-4 py-10 md:px-6">
 				<section>
 					<h2 className="t-page m-0">剪一支新影片</h2>

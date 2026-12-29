@@ -19,7 +19,7 @@ export function EditorHeader() {
 		router.push("/");
 	};
 	return (
-		<header className="bg-head flex h-14 shrink-0 items-center gap-1 border-b px-2 md:gap-2 md:px-3">
+		<header className="bg-head flex h-[61px] shrink-0 items-center gap-1 border-b px-2 md:gap-2 md:px-3">
 			<Button variant="ghost" size="icon" onClick={leave} disabled={leaving} aria-label="回到影片列表" title="回到影片列表"><HugeiconsIcon icon={ArrowLeft02Icon} className="!size-5" /></Button>
 			<span className="t-site mr-2 max-lg:hidden">影片剪輯</span>
 			<NameField />
