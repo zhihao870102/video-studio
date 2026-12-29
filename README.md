@@ -2,6 +2,8 @@
 
 在瀏覽器裡剪旅遊紀錄和 Reels 的影片剪輯工具。影片在自己的裝置上處理，不會上傳。
 
+**網址：** https://zhihao870102.github.io/video-studio/
+
 ## 功能
 
 | 分類 | 內容 |
@@ -25,6 +27,10 @@ npm run check      型別檢查
 npm run build      產生 dist/
 npm run licenses   更新授權頁（增減套件後執行）
 ```
+
+## 更新方式
+
+推到 `main` 分支後，GitHub 會自動建置並更新網站，約需兩三分鐘。
 
 ## 檔案結構
 
