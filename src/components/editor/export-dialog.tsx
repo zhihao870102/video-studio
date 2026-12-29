@@ -42,6 +42,7 @@ export function ExportDialog() {
 		const out = new File([result.buffer], `${project.metadata.name}.mp4`, { type: "video/mp4" });
 		setFile(out);
 		saveBlob(out, out.name);
+		(window as unknown as { countUse?: (name: string) => void }).countUse?.("影片剪輯：匯出");
 	};
 	const canShare = file && navigator.canShare?.({ files: [file] });
 	const close = (open: boolean) => { if (run) return; setExportOpen(open); if (!open) { setFile(null); setError(null); } };
