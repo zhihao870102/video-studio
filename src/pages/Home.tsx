@@ -12,6 +12,7 @@ import { addAssetToTimeline } from "@/lib/timeline/add-asset";
 import { useAssetsPanelStore } from "@/stores/assets-panel-store";
 import type { TProjectMetadata } from "@/types/project";
 
+const FEEDBACK = "https://docs.google.com/forms/d/e/1FAIpQLSecltUGITFXW_ZcheBbu_VU2YDHO6s6JpTbBX0aJLRbt6pNXg/viewform?usp=pp_url&entry.1421999130=%E5%BD%B1%E7%89%87%E5%89%AA%E8%BC%AF";
 const SAMPLES = ["01_海邊.mp4", "02_山路.mp4", "03_夜車.mp4", "配樂.m4a"];
 const FILES = ["samples/sea.mp4", "samples/mountain.mp4", "samples/night.mp4", "samples/music.m4a"];
 
@@ -56,7 +57,7 @@ export function HomePage() {
 
 	return (
 		<div className="min-h-full">
-			<header className="bg-head flex h-[61px] items-center border-b px-4 md:px-6"><h1 className="t-site m-0 flex items-center gap-[9px]"><img src="icon.svg?v=2" alt="" width={26} height={26} className="size-[26px] shrink-0" />影片剪輯</h1><span className="flex-1" /><Button variant="ghost" size="sm" onClick={() => setGuide(true)}>教學</Button></header>
+			<header className="bg-head flex h-[61px] items-center border-b px-4 md:px-6"><h1 className="t-site m-0 flex items-center gap-[9px]"><img src="icon.svg?v=2" alt="" width={26} height={26} className="size-[26px] shrink-0" />影片剪輯</h1><span className="flex-1" /><Button variant="ghost" size="sm" onClick={() => window.open(FEEDBACK, "_blank", "noopener")}>意見</Button><Button variant="ghost" size="sm" onClick={() => setGuide(true)}>教學</Button></header>
 			<main className="px-4 py-10 md:px-6">
 				<section>
 					<h2 className="t-page m-0">剪一支新影片</h2>
