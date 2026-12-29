@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "./theme.css";
+@custom-variant dark (&:where(.dark, .dark *));
+@plugin "tailwindcss-animate";
+
+:root {
+  --background: var(--bg); --foreground: var(--ink); --card: var(--bg); --card-foreground: var(--ink);
+  --popover: var(--side); --popover-hover: var(--pick); --popover-foreground: var(--ink);
+  --primary: var(--main); --primary-foreground: var(--on-main);
+  --secondary: var(--pick); --secondary-border: var(--main); --secondary-foreground: var(--ink);
+  --muted: var(--line); --muted-foreground: var(--dim);
+  --accent: #3C3B39; --accent-foreground: var(--ink);
+  --destructive: var(--warn); --destructive-foreground: var(--on-main);
+  --constructive: var(--main); --constructive-foreground: var(--on-main);
+  --border: var(--line); --input: var(--edge); --ring: var(--main);
+}
+
+@theme inline {
+  --breakpoint-xs: 30rem;
+  --font-sans: var(--font-body);
+  --text-xs: 13px; --text-xs--line-height: 1.45;
+  --text-sm: 14px; --text-sm--line-height: 1.5;
+  --text-base: 15px; --text-base--line-height: 1.6;
+  --radius: 0px; --radius-xs: 0px; --radius-sm: 0px; --radius-md: 0px; --radius-lg: 0px; --radius-xl: 0px;
+  --shadow-xs: 0 0 #0000; --shadow-sm: 0 0 #0000; --shadow-md: 0 0 #0000; --shadow-lg: 0 0 #0000; --shadow-xl: 0 0 #0000;
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover); --color-popover-hover: var(--popover-hover); --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-border: var(--secondary-border); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive); --color-destructive-foreground: var(--destructive-foreground);
+  --color-constructive: var(--constructive); --color-constructive-foreground: var(--constructive-foreground);
+  --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
+  --color-side: var(--side); --color-head: var(--head); --color-field: var(--field); --color-stage: var(--stage); --color-point: var(--point);
+}
+
+@utility scrollbar-hidden { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility scrollbar-thin { scrollbar-width: thin; }
+
+@layer base {
+  * { border-color: var(--border); scrollbar-color: var(--edge) transparent; }
+  html, body, #root { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--font-body); overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+  button { cursor: pointer; } button:disabled { cursor: not-allowed; }
+  b, strong { font-weight: 500; }
+  :focus-visible { outline: 2px solid var(--main); outline-offset: 1px; }
+  ::selection { background: var(--main); color: var(--on-main); }
+}
+
+/* 標題字：粉圓體，不加粗 */
+.t-site { font: 400 21px/1.5 var(--font-title); }
+.t-page { font: 400 32px/1.3 var(--font-title); }
+.t-item { font: 400 26px/1.4 var(--font-title); }
+.num { font-variant-numeric: tabular-nums; }
+.dim { color: var(--dim); }
+
+/* 並列選項 */
+.opts { display: grid; padding: 0 1px 1px 0; }
+.opts > button { min-height: 40px; margin: 0 -1px -1px 0; padding: 8px 4px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; }
+.opts > button:hover { background: var(--accent); }
+.opts > [aria-pressed=true] { position: relative; background: var(--pick); border-color: var(--main); font-weight: 500; }
+.fld { width: 100%; min-height: 40px; padding: 8px; background: var(--field); border: 1px solid var(--edge); color: var(--ink); font: inherit; border-radius: 0; }
+textarea.fld { resize: vertical; line-height: 1.7; }
+select.fld { appearance: none; padding-right: 32px; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ECEBE8' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center; }
+.fld::placeholder { color: var(--dim); opacity: 1; }
+input[type=color].fld { padding: 4px; width: 56px; flex: none; }
+
+/* 滑桿：一條刻度線和一支指標 */
+input[type=range].rng { appearance: none; display: block; width: 100%; height: 32px; margin: 0; background: none; cursor: pointer; }
+.rng::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--main) var(--p, 0%), var(--edge) var(--p, 0%)); }
+.rng::-webkit-slider-thumb { appearance: none; width: 8px; height: 22px; margin-top: -10px; background: var(--main); border: 0; border-radius: 0; }
+.rng::-moz-range-track { height: 2px; background: var(--edge); }
+.rng::-moz-range-thumb { width: 8px; height: 22px; background: var(--main); border: 0; border-radius: 0; }
+
+.ck { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-size: 14px; }
+.ck input { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; background: var(--field); border: 1px solid var(--edge); display: grid; place-items: center; cursor: pointer; }
+.ck input:checked { background: var(--main); border-color: var(--main); }
+.ck input:checked::before { content: ""; width: 6px; height: 11px; border: solid var(--on-main); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+
+/* 教學 */
+#spot { position: fixed; inset: 0; z-index: 1200; }
+#spot .hole { position: fixed; outline: 2px solid var(--main); outline-offset: 2px; box-shadow: 0 0 0 200vmax rgb(20 20 20 / .62); pointer-events: none; }
+#spot .tip { position: fixed; width: min(340px, calc(100vw - 32px)); padding: 16px; background: var(--side); border: 1px solid var(--edge); }
+
+@media (max-width: 767px) { .fld { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

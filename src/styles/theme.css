@@ -1,0 +1,13 @@
+/* 剪輯工作台的配色：中性深灰底，主色麥稈、點綴霧藍（莫蘭迪，深底）。
+   要換顏色只改這一段；文字對比要維持 4.5 以上，主色上一律用深字。 */
+:root {
+  color-scheme: dark;
+  --bg: #2A2A2A; --side: #353432; --head: #45423E; --field: #202020;
+  --ink: #ECEBE8; --dim: #B9B9B6; --line: #484746; --edge: #85827C;
+  --pick: #45423E; --main: #CDBB8F; --on-main: #232527; --point: #A9B8C4;
+  --warn: #E0A08F; --stage: #1B1B1B;
+  --font-title: "Huninn", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", system-ui, sans-serif;
+  /* 時間軸資料色：只用來分辨軌道 */
+  --clip-text: #5F7A74; --clip-audio: #5E6F80;
+}
