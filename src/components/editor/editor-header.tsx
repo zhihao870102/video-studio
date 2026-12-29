@@ -21,7 +21,7 @@ export function EditorHeader() {
 	return (
 		<header className="bg-head flex h-[61px] shrink-0 items-center gap-1 border-b px-2 md:gap-2 md:px-3">
 			<Button variant="ghost" size="icon" onClick={leave} disabled={leaving} aria-label="回到影片列表" title="回到影片列表"><HugeiconsIcon icon={ArrowLeft02Icon} className="!size-5" /></Button>
-			<span className="t-site mr-2 max-lg:hidden">影片剪輯</span>
+			<span className="t-site mr-2 flex items-center gap-[9px] max-lg:hidden"><img src="icon.svg?v=2" alt="" width={26} height={26} className="size-[26px] shrink-0" />影片剪輯</span>
 			<NameField />
 			<span className="flex-1" />
 			<div className="flex" data-tour="undo">
