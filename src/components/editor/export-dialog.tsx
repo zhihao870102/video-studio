@@ -26,6 +26,11 @@ export function ExportDialog() {
 	const scale = res / Math.min(width, height);
 	const even = (n: number) => Math.round((n * scale) / 2) * 2;
 
+	// 剪短影片後配樂不會跟著變短，結尾的淡出會被切掉，匯出前先提醒
+	const total = editor.timeline.getTotalDuration();
+	const songs = new Set(editor.media.getAssets().filter((a) => a.type === "audio").map((a) => a.id));
+	const over = Math.max(0, ...editor.timeline.getTracks().flatMap((t) => (t.type === "audio" && !t.muted ? t.elements : [])).filter((e) => !e.muted && e.volume > 0 && e.startTime < total && "mediaId" in e && songs.has(e.mediaId)).map((e) => e.startTime + e.duration - total));
+
 	const start = async () => {
 		stop.current = false;
 		setError(null);
@@ -72,6 +77,7 @@ export function ExportDialog() {
 						<>
 							<div><p className="dim mb-2 text-sm">解析度</p><Opts label="解析度" cols={3} value={res} options={RES} onPick={setRes} />{res === 2160 && <p className="dim mt-2 text-sm">素材本身要有 4K 才會更清楚，匯出時間約 4 倍，手機可能跑不動。</p>}</div>
 							<div><p className="dim mb-2 text-sm">畫質</p><Opts label="畫質" cols={3} value={quality} options={QUALITY} onPick={setQuality} /></div>
+							{over > 0.2 && <p className="border-primary border-l-2 pl-2">配樂比畫面長 {over.toFixed(1)} 秒，結尾會突然停掉。想要淡出，先點選配樂，按「配合影片長度」。</p>}
 							{error && <p className="border-destructive border-l-2 pl-2" role="alert">{error}</p>}
 							<Button onClick={start}>{error ? "再試一次" : "開始匯出"}</Button>
 						</>
