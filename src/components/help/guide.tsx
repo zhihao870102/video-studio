@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useAssetsPanelStore } from "@/stores/assets-panel-store";
 
 const TOPICS: { title: string; steps: string[] }[] = [
@@ -17,6 +18,13 @@ const TOPICS: { title: string; steps: string[] }[] = [
 	{ title: "兩個畫面疊在一起", steps: ["把素材直接拖到時間軸主軌的上方，會多出一軌。", "點選它，在畫面上拉角落縮小，再拖到想放的位置。", "上面的軌會蓋住下面的軌。"] },
 	{ title: "加快或放慢", steps: ["點選片段，在右邊「速度」選倍數。", "走路、坐車的空景用 2× 到 4×；想強調的瞬間用 0.5×。", "放慢要拍攝時就用 60 fps 才會順。"] },
 ];
+/** 手機沒有鍵盤，時間軸也不能拉片段兩邊或把素材拖上去，步驟要換成手機做得到的 */
+const PHONE_STEPS: Record<string, string[]> = {
+	"從頭做一支旅遊 Reels": TOPICS[0].steps.map((s, i) => (i === 1 ? "每段只留最好看的 2 到 4 秒：滑到想留的開頭按「刪左邊」，滑到想留的結尾按「刪右邊」。Reels 節奏要快，寧可短。" : i === 3 ? "橫著拍的片段，點選後按「調整」，再按「填滿畫面」；人會被切掉的話，改回「完整顯示」，後面會墊模糊畫面。" : i === 6 ? "匯出 1080p，再上傳到 IG。" : s)),
+	"把中間一段剪掉": ["滑到要剪掉的開頭，按「分割」。", "滑到要剪掉的結尾，再按「分割」。", "點選中間那段，按「刪除」。後面會自動往前補，字幕也會跟著移。", "只是要去頭或去尾，用「刪左邊」「刪右邊」更快。"],
+	"兩個畫面疊在一起": ["手機版不能把素材疊到上面一軌，請改用電腦做。"],
+	"加快或放慢": TOPICS[5].steps.map((s, i) => (i === 0 ? "點選片段，按「調整」，在「速度」選倍數。" : s)),
+};
 const FAQ: [string, string][] = [
 	["剪到一半會不見嗎？", "不會，會自動存在這台裝置的這個瀏覽器裡。但換裝置、換瀏覽器或清除瀏覽資料就看不到，重要的影片請盡早匯出，原始檔也不要刪。"],
 	["影片會被上傳嗎？", "不會。剪輯、辨識字幕、匯出都在你的裝置上進行。只有字型和辨識模型會從網路下載。"],
@@ -28,6 +36,7 @@ const KEYS: [string, string][] = [["空白鍵", "播放或暫停"], ["S", "分�
 
 export function Guide({ open, onClose, showTour = true }: { open: boolean; onClose: () => void; showTour?: boolean }) {
 	const setHelp = useAssetsPanelStore((s) => s.setHelp);
+	const mobile = useIsMobile();
 	return (
 		<Dialog open={open} onOpenChange={(o) => { if (!o) onClose(); }}>
 			<DialogContent className="max-w-[680px]">
@@ -38,7 +47,7 @@ export function Guide({ open, onClose, showTour = true }: { open: boolean; onClo
 						{TOPICS.map((t) => (
 							<details key={t.title} className="border-b">
 								<summary className="flex min-h-12 cursor-pointer items-center py-2 font-medium">{t.title}</summary>
-								<ol className="m-0 flex list-decimal flex-col gap-2 pb-4 pl-6">{t.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+								<ol className="m-0 flex list-decimal flex-col gap-2 pb-4 pl-6">{((mobile && PHONE_STEPS[t.title]) || t.steps).map((s) => <li key={s}>{s}</li>)}</ol>
 							</details>
 						))}
 					</div>
