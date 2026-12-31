@@ -27,8 +27,9 @@ export function CaptionsView() {
 
 	const { width, height } = editor.project.getActive().settings.canvasSize;
 	const max = perLine ?? (width < height ? 12 : 18);
-	const track = editor.timeline.getTracks().find(isCaptionTrack);
-	const list = useMemo(() => [...(track?.elements ?? [])].filter((e) => e.isCaption).sort((a, b) => a.startTime - b.startTime), [track]);
+	const tracks = editor.timeline.getTracks();
+	// 分幾次貼上時每次各佔一軌，校對清單和 SRT 要把全部字幕軌都算進去
+	const list = useMemo(() => tracks.filter(isCaptionTrack).flatMap((t) => t.elements.filter((e) => e.isCaption).map((e) => ({ trackId: t.id, el: e }))).sort((a, b) => a.el.startTime - b.el.startTime), [tracks]);
 	// 手機記憶體小，載入大模型會讓分頁直接關掉
 	const phone = matchMedia("(pointer: coarse)").matches;
 	const models = SPEECH_MODELS.filter((m) => device && m.setup[device] && !(phone && m.id === "accurate"));
@@ -67,7 +68,7 @@ export function CaptionsView() {
 	const restyle = (patch: Partial<CaptionLook>) => {
 		const next = { ...look, ...patch };
 		set({ look: next });
-		if (!track) return;
+		if (list.length === 0) return;
 		editor.timeline.commitTracks(editor.timeline.getTracks().map((t) => (isCaptionTrack(t) ? { ...t, elements: t.elements.map((e) => (e.isCaption ? { ...e, ...captionPatch(next, height, e) } : e)) } : t)));
 	};
 	const importSrt = (text: string) => {
@@ -104,9 +105,9 @@ export function CaptionsView() {
 			</Group>
 
 			{list.length > 0 && (
-				<Group title={`校對字幕（${list.length} 則）`} action={<Button variant="link" onClick={() => saveBlob(new Blob([toSrt(list.map((e) => ({ text: e.content, startTime: e.startTime, duration: e.duration })))], { type: "text/plain" }), `${editor.project.getActive().metadata.name}.srt`)}>下載 SRT</Button>}>
+				<Group title={`校對字幕（${list.length} 則）`} action={<Button variant="link" onClick={() => saveBlob(new Blob([toSrt(list.map(({ el: e }) => ({ text: e.content, startTime: e.startTime, duration: e.duration })))], { type: "text/plain" }), `${editor.project.getActive().metadata.name}.srt`)}>下載 SRT</Button>}>
 					<p className="text-muted-foreground text-sm">點時間會跳到那一句。清空文字就會刪掉那則。</p>
-					<ul className="m-0 list-none border-t p-0">{list.map((e) => <Row key={e.id} el={e} trackId={track?.id ?? ""} />)}</ul>
+					<ul className="m-0 list-none border-t p-0">{list.map(({ el, trackId }) => <Row key={el.id} el={el} trackId={trackId} />)}</ul>
 				</Group>
 			)}
 
