@@ -18,6 +18,7 @@ export function useClipTools() {
 	const pool: TimelineElement[] = items.length > 0 ? items.map((i) => i.element) : editor.timeline.getTracks().flatMap((t) => t.elements as TimelineElement[]);
 	const inside = pool.some((e) => now > e.startTime + 0.02 && now < e.startTime + e.duration - 0.02);
 	const one = items.length === 1 ? items[0].element : null;
+	const packs = useTimelineStore((t) => t.rippleEditingEnabled) && !(items[0]?.track.type === "video" && !items[0].track.isMain);
 	const freeze = one?.type === "video" && now >= one.startTime && now < one.startTime + one.duration;
 	const tool = (action: TAction, label: string, icon: IconSvgElement, title: string, disabled: boolean) => ({ action, label, icon, title, disabled });
 	return [
@@ -26,7 +27,7 @@ export function useClipTools() {
 		tool("split-right", "刪右邊", AlignRightIcon, "刪掉播放線右邊這段（W）", !inside),
 		tool("delete-selected", "刪除", Delete02Icon, "刪除選取的片段（Delete）", items.length === 0),
 		tool("duplicate-selected", "複製", Copy01Icon, "複製一份（Ctrl+D）", items.length === 0),
-		tool("freeze-frame", "定格", SnowIcon, "把播放線這一格停住 3 秒，疊在上面一軌", !freeze),
+		tool("freeze-frame", "定格", SnowIcon, packs ? "把播放線這一格停住 3 秒，後面的片段會往後移" : "把播放線這一格停住 3 秒，疊在上面一軌", !freeze),
 	];
 }
 
