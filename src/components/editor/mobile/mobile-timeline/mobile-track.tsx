@@ -13,6 +13,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useAssetsPanelStore } from "@/stores/assets-panel-store";
+import { useTimelineStore } from "@/stores/timeline-store";
 import type {
 	TimelineTrack,
 	TimelineElement,
@@ -329,7 +330,10 @@ export function MobileTrack({
 
 		if (drag.active && drag.moved && drag.elementId) {
 			const timeDelta = pixelsToTime({ pixels: drag.offsetX });
-			const newStartTime = Math.max(0, drag.originalStartTime + timeDelta);
+			// 主軌往右拖時，用片段的尾端判斷過了哪一段的中間；只看開頭的話，要多拖一整段的長度才會換過去
+			const packs = track.type === "video" && track.isMain && useTimelineStore.getState().rippleEditingEnabled;
+			const tail = packs && timeDelta > 0 ? (track.elements.find((e) => e.id === drag.elementId)?.duration ?? 0) : 0;
+			const newStartTime = Math.max(0, drag.originalStartTime + timeDelta + tail);
 
 			editor.timeline.moveElement({
 				sourceTrackId: track.id,
@@ -345,7 +349,7 @@ export function MobileTrack({
 		if (wasDragging) {
 			onDragActiveChange?.({ active: false });
 		}
-	}, [editor.timeline, track.id, pixelsToTime, resetDrag, onDragActiveChange]);
+	}, [editor.timeline, track, pixelsToTime, resetDrag, onDragActiveChange]);
 
 	useEffect(() => {
 		return () => {
