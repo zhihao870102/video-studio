@@ -70,7 +70,7 @@ export function HomePage() {
 							</button>
 						))}
 					</div>
-					<p className="mt-4 flex flex-wrap items-center gap-x-2">第一次用？<Button variant="link" className="text-base" disabled={!!busy} onClick={practice}>{busy === "sample" ? "準備範例中" : "拿範例影片跟著做一遍"}</Button></p>
+					<p className="mt-4 flex flex-wrap items-center gap-x-2">第一次用？<Button variant="link" className="text-base pointer-coarse:!h-11" disabled={!!busy} onClick={practice}>{busy === "sample" ? "準備範例中" : "拿範例影片跟著做一遍"}</Button></p>
 				</section>
 				<section className="mt-16">
 					<h2 className="t-item m-0 mb-4">剪過的影片</h2>
